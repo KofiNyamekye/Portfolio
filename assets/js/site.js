@@ -16,12 +16,13 @@
     var setMenu = function (open) {
       header.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
+      document.body.classList.toggle("nav-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
     menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("is-open")); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-    header.querySelectorAll(".mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.querySelectorAll(".mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   }
 
   /* Reveal on scroll (content is visible without JS) */
