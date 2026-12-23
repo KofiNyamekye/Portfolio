@@ -200,6 +200,19 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* Stagger items that sit side by side in a grid or list */
+  if (!reduce) {
+    var seen = [];
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      var parent = el.parentElement;
+      if (seen.indexOf(parent) > -1) return;
+      seen.push(parent);
+      var kids = Array.prototype.filter.call(parent.children, function (k) { return k.classList.contains("reveal"); });
+      if (kids.length < 2) return;
+      kids.forEach(function (k, n) { k.classList.add("is-staggered"); k.style.setProperty("--stagger", Math.min(n, 5) * 90 + "ms"); });
+    });
+  }
+
   /* Client marquee: duplicate the list once so the loop is seamless */
   document.querySelectorAll(".marquee-inner").forEach(function (inner) {
     var list = inner.querySelector(".marquee-list");
@@ -211,7 +224,7 @@
 
   /* Hero headline: wrap each word so it can rise from behind a mask */
   var hero = document.querySelector(".hero");
-  var title = document.querySelector(".hero-title");
+  var title = document.querySelector(".hero h1");
   if (title && !reduce) {
     var i = 0;
     var walk = function (node) {
