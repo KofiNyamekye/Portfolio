@@ -1,4 +1,4 @@
-/* Nyamekye Samuel Asamoah — site behaviour (no dependencies) */
+/* Nyamekye Samuel Asamoah - site behaviour (no dependencies) */
 (function () {
   "use strict";
   var doc = document.documentElement;

@@ -1,8 +1,8 @@
-# Nyamekye Samuel Asamoah — Portfolio
+# Nyamekye Samuel Asamoah: Portfolio
 
 **Digital Creative · AI · Data**
 
-I turn ideas into digital experiences that work. I design websites, create AI-powered content and build data-driven solutions that help businesses communicate, grow and work smarter.
+Websites, AI video and brand design, from Ghana. I’ve built websites for an ultrasound clinic and a food brand, made AI video ads, and designed campaigns for CodeDevPay Academy.
 
 🔗 **Live site:** https://nsasamoah.vercel.app
 📧 **Start a project:** https://nsasamoah.vercel.app/contact
